@@ -1,0 +1,11 @@
+{
+  "name": "Salbei",
+  "colors": [
+    "#2F3E36",
+    "#5C7A63",
+    "#9CB39B",
+    "#D3DCC5",
+    "#F2EFE6"
+  ],
+  "interpolation": "oklab"
+}

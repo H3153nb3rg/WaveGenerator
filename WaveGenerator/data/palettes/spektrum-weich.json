@@ -1,0 +1,11 @@
+{
+  "name": "Spektrum weich",
+  "colors": [
+    "#6A3FD9",
+    "#E6398F",
+    "#F5C342",
+    "#3DBE6A",
+    "#2E9BE0"
+  ],
+  "interpolation": "oklab"
+}

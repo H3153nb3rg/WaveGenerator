@@ -1,0 +1,11 @@
+{
+  "name": "Glut",
+  "colors": [
+    "#3B0A0A",
+    "#8C1C13",
+    "#D7431F",
+    "#F28C28",
+    "#FFD166"
+  ],
+  "interpolation": "oklab"
+}

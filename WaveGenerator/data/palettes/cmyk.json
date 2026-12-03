@@ -1,0 +1,10 @@
+{
+  "name": "CMYK",
+  "colors": [
+    "#00A6D6",
+    "#E5007E",
+    "#FFE500",
+    "#1A1A1A"
+  ],
+  "interpolation": "oklab"
+}

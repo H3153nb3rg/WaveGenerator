@@ -1,0 +1,12 @@
+{
+  "name": "Neon",
+  "colors": [
+    "#FF2E88",
+    "#FF8A00",
+    "#F9F871",
+    "#00F5A0",
+    "#00C2FF",
+    "#7B2FF7"
+  ],
+  "interpolation": "oklab"
+}

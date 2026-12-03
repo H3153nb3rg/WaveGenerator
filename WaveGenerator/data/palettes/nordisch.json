@@ -1,0 +1,11 @@
+{
+  "name": "Nordisch",
+  "colors": [
+    "#2E3440",
+    "#4C566A",
+    "#88C0D0",
+    "#A3BE8C",
+    "#EBCB8B"
+  ],
+  "interpolation": "oklab"
+}

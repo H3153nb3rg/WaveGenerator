@@ -1,0 +1,11 @@
+{
+  "name": "Sonnenuntergang",
+  "colors": [
+    "#2B1B4A",
+    "#7A2E6B",
+    "#D9485F",
+    "#F2894B",
+    "#FAD06C"
+  ],
+  "interpolation": "oklab"
+}
