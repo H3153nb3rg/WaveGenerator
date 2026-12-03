@@ -1,0 +1,11 @@
+{
+  "name": "Ozean",
+  "colors": [
+    "#0B3C5D",
+    "#1D6A96",
+    "#328CC1",
+    "#8FC1E3",
+    "#D4ECF7"
+  ],
+  "interpolation": "oklab"
+}

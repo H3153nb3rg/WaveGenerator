@@ -1,0 +1,11 @@
+{
+  "name": "Tinte",
+  "colors": [
+    "#0E0F12",
+    "#2A2D34",
+    "#4A4E58",
+    "#7D828C",
+    "#B8BCC4"
+  ],
+  "interpolation": "oklab"
+}
