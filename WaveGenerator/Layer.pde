@@ -150,6 +150,7 @@ abstract class WaveLayer {
 WaveLayer createLayer(String type) {
   WaveLayer l;
   if (type.equals("Ribbons")) l = new RibbonLayer();
+  else if (type.equals("Particles")) l = new ParticleLayer();
   else l = new LineBundleLayer();
   l.initDefaults();
   return l;
