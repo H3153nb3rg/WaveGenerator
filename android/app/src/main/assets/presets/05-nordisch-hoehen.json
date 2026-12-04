@@ -1,0 +1,101 @@
+{
+  "schema": "wavegen/1",
+  "appVersion": "0.2.0",
+  "seed": 48151623,
+  "created": "2026-12-04T10:41:18Z",
+  "background": {
+    "color2": "#0B0F14",
+    "color": "#0B0F14",
+    "grain": {
+      "amount": 0,
+      "tone": 0,
+      "sizeMm": 0.25
+    },
+    "type": "solid"
+  },
+  "format": {
+    "orientation": "landscape",
+    "bleedMm": 0,
+    "name": "Eigenes",
+    "pixelHeight": 2395,
+    "dpi": 360,
+    "pixelWidth": 4252,
+    "widthMm": 169,
+    "heightMm": 300
+  },
+  "layers": [{
+    "visible": true,
+    "id": "L1",
+    "seedOffset": 0,
+    "type": "LineBundle",
+    "opacity": 1,
+    "locked": [],
+    "params": {
+      "taper": 0,
+      "centerY": 0.5,
+      "strokeMax": 0.6,
+      "noiseLine": 0.8,
+      "cycles": 3.5,
+      "h3amp": 0.12,
+      "noiseScale": 1.5,
+      "noiseAmp": 18,
+      "amplitude": 30,
+      "jitterFreq": 120,
+      "passes": 1,
+      "animNoise": 0.4,
+      "dampStart": 0,
+      "phaseSpread": 0.35,
+      "ampSpread": 0.6,
+      "alphaMax": 0.9,
+      "animPhase": 1,
+      "phase": 0,
+      "twistFreq": 1.1,
+      "dampDir": 0,
+      "lineDamp": 0,
+      "sndFloor": 0.6,
+      "rotation": 0,
+      "count": 50,
+      "dampNoise": 1,
+      "dropScale": 6,
+      "colorMode": 0,
+      "h2freq": 2.3,
+      "sndDamp": 0.5,
+      "h2amp": 0.3,
+      "damping": 0,
+      "alphaMin": 0.4,
+      "sndAmount": 1.4,
+      "colorCycles": 1,
+      "spread": 90,
+      "colorShift": 0,
+      "strokeNoise": 0,
+      "delay": 0,
+      "jitter": 0.1,
+      "strokeMin": 0.15,
+      "h3freq": 4.7,
+      "dropout": 0,
+      "sndFrom": 1,
+      "passOffset": 0.4,
+      "sndBand": 3,
+      "twist": 0.6,
+      "sndDelay": 0.5,
+      "warp": 0.15
+    }
+  }],
+  "palette": {
+    "interpolation": "oklab",
+    "name": "Nordisch",
+    "colors": [
+      "#2E3440",
+      "#4C566A",
+      "#88C0D0",
+      "#A3BE8C",
+      "#EBCB8B"
+    ]
+  },
+  "animation": {
+    "loopSeconds": 12,
+    "videoPreset": 0,
+    "fps": 30,
+    "loops": 1
+  }
+}
