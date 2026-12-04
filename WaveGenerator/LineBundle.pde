@@ -25,6 +25,13 @@ ParamDef[] LINE_DEFS = {
   new ParamDef("Welle", "noiseLine", "Noise je Linie", 0, 5, 0.8, false, 0, 2),
   new ParamDef("Welle", "warp", "Verzerrung", 0, 1, 0.15, false, 0, 0.5),
 
+  new ParamDef("Dämpfung", "damping", "Dämpfung entlang x", 0, 12, 0, false, 0, 6),
+  new ParamDef("Dämpfung", "dampDir", "Richtung 0 links 1 rechts 2 Mitte", 0, 2, 0, true),
+  new ParamDef("Dämpfung", "dampStart", "Dämpfung Startpunkt", 0, 0.9, 0, false, 0, 0.5),
+  new ParamDef("Dämpfung", "dampNoise", "Noise mitdämpfen", 0, 1, 1, false),
+  new ParamDef("Dämpfung", "delay", "Verzögerung je Linie", 0, 1, 0, false, 0, 0.5),
+  new ParamDef("Dämpfung", "lineDamp", "Scharen-Dämpfung (+ vorn, - hinten)", -1, 1, 0, false, -0.6, 0.6),
+
   new ParamDef("Fuzzy", "jitter", "Zittern mm", 0, 5, 0.3, false, 0, 1.2),
   new ParamDef("Fuzzy", "jitterFreq", "Zittern Frequenz", 10, 400, 120, false, 40, 250),
   new ParamDef("Fuzzy", "dropout", "Lücken", 0, 1, 0.08, false, 0, 0.35),
@@ -37,7 +44,7 @@ ParamDef[] LINE_DEFS = {
   new ParamDef("Fuzzy", "passes", "Skizzen-Durchgänge", 1, 4, 1, true, 1, 3),
   new ParamDef("Fuzzy", "passOffset", "Durchgang-Versatz mm", 0, 3, 0.4, false, 0, 1.2),
 
-  new ParamDef("Farbe", "colorMode", "Farbe: 0 X-Verlauf 1 je Linie 2 Zufall 3 diagonal", 0, 3, 0, true),
+  new ParamDef("Farbe", "colorMode", "Farbe 0 X 1 Linie 2 Zufall 3 diagonal", 0, 3, 0, true),
   new ParamDef("Farbe", "colorCycles", "Paletten-Wiederholungen", 0.25, 4, 1, false, 0.5, 2),
   new ParamDef("Farbe", "colorShift", "Paletten-Verschiebung", 0, 1, 0, false),
 
@@ -76,6 +83,9 @@ class LineBundleLayer extends WaveLayer {
     double passOff = f("passOffset");
     int cMode = i("colorMode");
     double cCycles = f("colorCycles"), cShift = f("colorShift");
+    double damp = f("damping"), dampStart = f("dampStart"), dampNoise = f("dampNoise");
+    int dampDir = i("dampDir");
+    double delay = f("delay"), lineDamp = f("lineDamp");
 
     // Animation: phase advances whole cycles per loop, noise is sampled on a
     // circle, so the end of the loop matches its start exactly.
@@ -109,17 +119,24 @@ class LineBundleLayer extends WaveLayer {
         double ampI = amp * (1 + s * ampSpread);
         double passDy = pass == 0 ? 0 : passOff * nz.noise(li * 0.71, pass * 5.3, 2.2) * 2;
         double lineNoiseY = s * nLine;
+        // damping across the set: each line weaker than the one before
+        double lineF = lineDamp == 0 ? 1 : Math.exp(-Math.abs(lineDamp) * 5 * (lineDamp > 0 ? s + 0.5 : 0.5 - s));
+        double lineShift = (s + 0.5) * delay;   // delay as a share of the canvas width
 
         for (int k = 0; k < steps; k++) {
           double uc = xs[k] / W;                        // 0..1 on canvas
-          double uw = uc + warp * 0.25 * nz.noise(uc * 2 + nOx, lineNoiseY * 0.5 + 31.7, nOy);
+          // delayed copy: the whole signal (wave, noise, damping) shifted per line
+          double ud = uc - lineShift;
+          double uw = ud + warp * 0.25 * nz.noise(uc * 2 + nOx, lineNoiseY * 0.5 + 31.7, nOy);
           double env = 1 - taper * (1 - Math.sin(Math.PI * Math.max(0, Math.min(1, uc))));
           double base = Math.sin(TWO_PI * (uw * cycles + ph))
             + h2a * Math.sin(TWO_PI * (uw * cycles * h2f + ph * 1.3 + ph2))
             + h3a * Math.sin(TWO_PI * (uw * cycles * h3f + ph * 0.7 + ph3));
           double pinch = 1 + twist * (Math.sin(TWO_PI * (uw * twistF + twPh + animPh * 0.5)) - 1) * 0.5;
-          double y = cy + s * spread * pinch + ampI * env * base;
-          y += nAmp * nz.fbm(uw * nScale + nOx, lineNoiseY + nOy, 7.7);
+          double dEnv = damp > 0 ? dampEnvelope(ud, damp, dampDir, dampStart) : 1;
+          double y = cy + s * spread * pinch + ampI * lineF * env * dEnv * base;
+          double nF = dampNoise == 0 || (dEnv == 1 && lineF == 1) ? 1 : 1 - dampNoise + dampNoise * dEnv * lineF;
+          y += nAmp * nz.fbm(uw * nScale + nOx, lineNoiseY + nOy, 7.7) * nF;
           if (jit > 0) y += jit * nz.noise(uc * jitF, li * 1.37 + pass * 17.3, 3.3);
           ys[k] = y + passDy;
         }
@@ -157,6 +174,18 @@ class LineBundleLayer extends WaveLayer {
     }
     g2.setTransform(saved);
   }
+}
+
+// Exponential decay e^(-d t), t = distance from the start of the damping,
+// measured from the left, the right or outwards from the centre.
+double dampEnvelope(double u, double d, int dir, double start) {
+  double dist;
+  if (dir == 1) dist = 1 - u;
+  else if (dir == 2) dist = Math.abs(u - 0.5) * 2;
+  else dist = u;
+  double t = (dist - start) / Math.max(1e-6, 1 - start);
+  if (t <= 0) return 1;
+  return Math.exp(-d * t);
 }
 
 Path2D.Double polyline(double[] xs, double[] ys, int a, int b) {
