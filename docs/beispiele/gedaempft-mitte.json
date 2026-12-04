@@ -1,0 +1,95 @@
+{
+  "schema": "wavegen/1",
+  "appVersion": "0.1.0",
+  "seed": 48151623,
+  "created": "2026-12-04T06:48:10Z",
+  "background": {
+    "color2": "#F1EEE8",
+    "color": "#FFFFFF",
+    "grain": {
+      "amount": 0,
+      "tone": 0,
+      "sizeMm": 0.25
+    },
+    "type": "solid"
+  },
+  "format": {
+    "orientation": "landscape",
+    "bleedMm": 3,
+    "name": "A2",
+    "pixelHeight": 6038,
+    "dpi": 360,
+    "pixelWidth": 8504,
+    "widthMm": 420,
+    "heightMm": 594
+  },
+  "layers": [{
+    "visible": true,
+    "id": "L1",
+    "seedOffset": 0,
+    "type": "LineBundle",
+    "opacity": 1,
+    "locked": [],
+    "params": {
+      "taper": 0,
+      "centerY": 0.5,
+      "strokeMax": 0.6000000238418579,
+      "noiseLine": 0.800000011920929,
+      "cycles": 8,
+      "h3amp": 0,
+      "noiseScale": 1.5,
+      "noiseAmp": 6,
+      "amplitude": 110,
+      "jitterFreq": 120,
+      "passes": 1,
+      "animNoise": 0.4000000059604645,
+      "dampStart": 0,
+      "phaseSpread": 0,
+      "ampSpread": 0,
+      "alphaMax": 0.8999999761581421,
+      "animPhase": 1,
+      "phase": 0,
+      "twistFreq": 1.100000023841858,
+      "dampDir": 2,
+      "lineDamp": 0,
+      "rotation": 0,
+      "count": 45,
+      "dampNoise": 1,
+      "dropScale": 6,
+      "colorMode": 1,
+      "h2freq": 2.299999952316284,
+      "h2amp": 0.15000000596046448,
+      "damping": 3,
+      "alphaMin": 0.5,
+      "colorCycles": 1,
+      "spread": 150,
+      "colorShift": 0,
+      "strokeNoise": 0.20000000298023224,
+      "delay": 0.05999999865889549,
+      "jitter": 0.10000000149011612,
+      "strokeMin": 0.15000000596046448,
+      "h3freq": 4.699999809265137,
+      "dropout": 0,
+      "passOffset": 0.4000000059604645,
+      "twist": 0,
+      "warp": 0.05000000074505806
+    }
+  }],
+  "palette": {
+    "interpolation": "oklab",
+    "name": "Sonnenuntergang",
+    "colors": [
+      "#2B1B4A",
+      "#7A2E6B",
+      "#D9485F",
+      "#F2894B",
+      "#FAD06C"
+    ]
+  },
+  "animation": {
+    "loopSeconds": 10,
+    "videoPreset": 0,
+    "fps": 30,
+    "loops": 1
+  }
+}

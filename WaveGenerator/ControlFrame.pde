@@ -14,7 +14,7 @@ class ControlFrame extends PApplet {
   final int PARAM_Y = 250;
 
   public void settings() {
-    size(520, 1000);
+    size(960, 1000);
   }
 
   public void setup() {
@@ -210,22 +210,31 @@ class ControlFrame extends PApplet {
 
     WaveLayer l = app.currentLayer();
     if (l == null) return;
+    // one column if it fits, otherwise two (split at a group boundary)
+    int groups = 0;
+    String g0 = "";
+    for (ParamDef d : l.defs()) if (!d.group.equals(g0)) { g0 = d.group; groups++; }
+    int total = groups * 22 + l.defs().length * 17;
+    boolean twoCols = PARAM_Y + total > height - 20;
+    int sw = twoCols ? 180 : 230;
+    int x0 = 0;
     int y = PARAM_Y;
     String group = "";
     for (ParamDef d : l.defs()) {
       if (!d.group.equals(group)) {
+        if (twoCols && x0 == 0 && y - PARAM_Y > total / 2) { x0 = 480; y = PARAM_Y; }
         group = d.group;
         y += 6;
         String hn = "ph_" + group;
-        cp5.addTextlabel(hn).setText(group.toUpperCase()).setPosition(6, y).setColorValue(0xffffd27a).moveTo("layer");
+        cp5.addTextlabel(hn).setText(group.toUpperCase()).setPosition(x0 + 6, y).setColorValue(0xffffd27a).moveTo("layer");
         paramControllers.add(hn);
         y += 16;
       }
       String tn = "lk_" + d.key;
-      cp5.addToggle(tn).setPosition(10, y + 1).setSize(12, 12).moveTo("layer").getCaptionLabel().setVisible(false);
+      cp5.addToggle(tn).setPosition(x0 + 10, y + 1).setSize(12, 12).moveTo("layer").getCaptionLabel().setVisible(false);
       paramControllers.add(tn);
       String sn = "p_" + d.key;
-      Slider s = cp5.addSlider(sn).setPosition(28, y).setSize(230, 14).setRange(d.min, d.max).setLabel(d.label);
+      Slider s = cp5.addSlider(sn).setPosition(x0 + 28, y).setSize(sw, 14).setRange(d.min, d.max).setLabel(d.label);
       if (d.isInt) s.setDecimalPrecision(0);
       s.moveTo("layer");
       paramControllers.add(sn);

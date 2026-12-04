@@ -57,6 +57,17 @@ Exporte landen im Ordner `WaveGenerator/exports/` als `wave_<Datum>_<Zeit>_s<See
 Lebendigkeit: Zittern, Lücken, wechselnde Strichstärke und Deckkraft, mehrere versetzte
 Skizzen-Durchgänge. Farbmodi: Verlauf entlang x, je Linie, zufällig, diagonal.
 
+Die Gruppe *Dämpfung* bildet gedämpfte Schwingungen ab:
+
+- *Dämpfung entlang x*: Amplitude klingt exponentiell ab (e^(−d·x)), von links, von rechts oder von der Mitte nach außen, ab einem wählbaren Startpunkt.
+- *Verzögerung je Linie*: jede Linie ist eine zeitversetzte Kopie ihrer Nachbarin. Verschoben wird das ganze Signal inklusive Noise und Dämpfung, die Schwingung „wandert" so durch die Schar.
+- *Scharen-Dämpfung*: jede Linie etwas schwächer als die vorige (positiv: vorne stark, negativ: hinten stark).
+- *Noise mitdämpfen*: 1 = Perlin-Noise klingt mit ab, 0 = Noise bleibt in voller Stärke.
+
+| Gedämpft von links, verzögert | Von der Mitte nach außen |
+| --- | --- |
+| ![](docs/beispiele/gedaempft-links.png) | ![](docs/beispiele/gedaempft-mitte.png) |
+
 **Bänder:** transparente, verdrehte Flächenbänder mit Kantenlinien und Innenlinien,
 Farbverlauf entlang x (wie im Referenzbild). *Weiche Kanten* und *Kanten-Zittern* machen sie weicher und unregelmäßiger.
 

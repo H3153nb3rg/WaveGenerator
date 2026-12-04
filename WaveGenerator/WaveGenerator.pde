@@ -77,7 +77,7 @@ void setup() {
 
   surface.setTitle("WaveGenerator " + APP_VERSION + " – Vorschau");
   surface.setResizable(true);
-  surface.setLocation(540, 10);
+  surface.setLocation(980, 10);
   comp = defaultComposition(palettes.get("Spektrum weich"));
   history = new History();
   history.push(comp);
