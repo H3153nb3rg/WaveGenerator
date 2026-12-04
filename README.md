@@ -3,6 +3,7 @@
 Generator für abstrakte Wellengrafiken als Kunstdrucke, geschrieben in Processing (Java).
 Linienbündel und transparente Bänder mit Farbverläufen, viele „fuzzy" Parameter, Export als
 PNG bis A2 bei 360 dpi, Sidecar-JSON zur exakten Reproduktion und MP4-Animation über ffmpeg.
+Die Wellen können auf Schall reagieren (Mikrofon oder Musik vom Rechner).
 
 ![Standardbild](docs/beispiele/standard.png)
 
@@ -19,6 +20,10 @@ PNG bis A2 bei 360 dpi, Sidecar-JSON zur exakten Reproduktion und MP4-Animation 
    { "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe" }
    ```
 5. `WaveGenerator/WaveGenerator.pde` öffnen und starten.
+6. Für Schall: beim ersten Einschalten des Mikrofons fragt macOS nach der Erlaubnis für Processing bzw. Java.
+
+Die Wellen-Mathematik liegt im Modul [`wavecore`](wavecore/README.md) und ist fertig gebaut als
+`WaveGenerator/code/wavecore.jar` dabei, für Processing ist nichts weiter zu tun.
 
 ## Bedienung
 
@@ -31,6 +36,7 @@ Die rote Linie in der Vorschau ist der Endformatrand, außen herum liegt der Bes
 | Layer | Layer hinzufügen, duplizieren, löschen, sortieren, ein- und ausblenden. Alle Parameter des gewählten Layers als Regler. Das Kästchen links sperrt einen Parameter beim Würfeln. |
 | Palette | Bibliothek, Import, Bearbeiten als Hex-Liste, Export, Harmonie-Generator |
 | Export | PNG + JSON, nur JSON, Laden, MP4 |
+| Schall | Mikrofon an/aus, Eingangsgerät, Empfindlichkeit, Glättung, Pegelanzeige je Band mit Verlauf |
 
 Tasten (im Vorschaufenster, auch im Steuerfenster solange kein Textfeld aktiv ist):
 
@@ -47,6 +53,7 @@ Tasten (im Vorschaufenster, auch im Steuerfenster solange kein Textfeld aktiv is
 | M | MP4 exportieren |
 | Leertaste | Animation abspielen / anhalten |
 | Z / Y | Rückgängig / Wiederholen |
+| A | Mikrofon an / aus |
 
 Exporte landen im Ordner `WaveGenerator/exports/` als `wave_<Datum>_<Zeit>_s<Seed>.png` plus `.json`.
 
@@ -82,6 +89,30 @@ Punktgröße nach Nähe, optionale Linien quer, Raster-Zittern und Lücken. Farb
 
 Alle Maße sind Millimeter. Die Vorschau und ein 360-dpi-Druck zeigen deshalb dasselbe Bild.
 
+## Schall
+
+Jeder Layer hat die Gruppe *Schall*. Die Lautstärke eines Bands (Pegel, Bass, Mitten, Höhen) treibt die
+Amplitude der Hauptwelle, die übrigen Linien übernehmen sie zeitversetzt und gedämpft. Ein Schlag
+läuft so als Welle durch die Schar.
+
+- *Schall-Stärke*: 0 = aus (Standard, alte Bilder bleiben unverändert).
+- *Band*: worauf der Layer hört. Bass für Beats, Höhen für Hi-Hats und Stimmen.
+- *Amplitude bei Stille*: 1 = normale Welle plus Schall obendrauf, 0 = flach, bis Schall kommt.
+- *Quelle*: welche Linie den Pegel zuerst bekommt (vorn, Mitte, hinten). Beim Partikelfeld sind es die Reihen.
+- *Verzögerung über die Schar*: wie viele Sekunden der Schall von der Quelle bis zur entferntesten Linie braucht.
+- *Dämpfung über die Schar*: wie stark er auf dem Weg abklingt.
+
+Im Reiter *Schall* das Mikrofon einschalten (oder Taste A). „Aktuellen Layer auf Schall stellen" setzt
+brauchbare Startwerte. Für Musik, die auf dem Rechner läuft, statt des Mikrofons einen Loopback-Eingang
+wählen: Windows „Stereomix" (in den Soundeinstellungen aktivieren), macOS z. B. [BlackHole](https://existential.audio/blackhole/).
+Jedes Band regelt sich selbst auf seine Spitzen der letzten Sekunden ein, *Empfindlichkeit* hebt das Ergebnis an,
+*Glättung* macht das Abklingen weicher.
+
+![Schall-Demo](docs/beispiele/schall.gif)
+
+*Synthetischer Beat (Bass, alle 0,5 s): die Schläge laufen von der vorderen Linie durch die Schar.
+Parameter in [`schall.json`](docs/beispiele/schall.json).*
+
 ## Reproduzierbarkeit
 
 - Jedes Bild ist vollständig durch das JSON beschrieben: Format, Seed, Hintergrund, Palette
@@ -91,6 +122,9 @@ Alle Maße sind Millimeter. Die Vorschau und ein 360-dpi-Druck zeigen deshalb da
 - Das JSON steckt zusätzlich im PNG (iTXt-Chunk `wavegen`). „Laden" akzeptiert daher auch das PNG allein.
 - Gleiches JSON und gleiche Programmversion ergeben ein pixelgleiches Bild.
 - Das PNG trägt die dpi als pHYs-Chunk, Grafikprogramme und Druckereien erkennen die Größe.
+- Reagiert ein Layer auf Schall, friert der Export die Pegel der letzten Sekunden ein und schreibt sie
+  ins JSON (`sound`). Das Bild entsteht aus genau diesen Werten und lässt sich später exakt wieder erzeugen.
+  Ein Video nutzt diese eingefrorenen Werte für jeden Frame.
 
 Ein gespeichertes JSON lässt sich ohne Fenster neu rendern (Batch-Modus), z. B. mit dem Processing-Kommandozeilenwerkzeug:
 
@@ -122,6 +156,14 @@ von sRGB werden in der Sättigung zurückgenommen.
 MP4 (H.264) über ffmpeg in 1080p, 4K, Hochformat, Quadrat oder im Seitenverhältnis des Formats.
 Eine Loop-Länge ist nahtlos: Phasen laufen ganze Zyklen, Noise wird auf einem Kreis abgetastet.
 Je Layer steuern *Phasen-Zyklen je Loop* und *Noise-Drift je Loop* die Bewegung.
+
+## Projektaufbau
+
+| Ordner | Inhalt |
+| --- | --- |
+| `wavecore/` | Reines Java-Modul: Modell, Wellen-Mathematik aller Layer, Paletten, JSON, Audio-Analyse. Kein Processing, kein AWT. Wird von der Android-App mitbenutzt. Details in [wavecore/README.md](wavecore/README.md). |
+| `WaveGenerator/` | Processing-Sketch: Fenster, Bedienung, Java2D-Zeichenfläche, PNG/MP4-Export, Mikrofon. |
+| `WaveGenerator/code/` | `wavecore.jar` und `json-*.jar`, gebaut mit `cd wavecore && ./gradlew installToSketch`. |
 
 ## Beispiele
 

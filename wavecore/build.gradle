@@ -1,0 +1,38 @@
+// Shared wave maths, model and audio analysis for the desktop sketch and
+// the Android app. Pure Java 11, no Processing, no AWT, no Android API.
+plugins {
+  id 'java-library'
+}
+
+group = 'wavegen'
+version = '0.2.0'
+
+java {
+  sourceCompatibility = JavaVersion.VERSION_11
+  targetCompatibility = JavaVersion.VERSION_11
+}
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  // Android ships org.json itself, so the Android app must not bundle it:
+  // there use `compileOnly project(':wavecore')`-style wiring or exclude it.
+  api 'org.json:json:20240303'
+  testImplementation 'junit:junit:4.13.2'
+}
+
+jar {
+  archiveBaseName = 'wavecore'
+  archiveVersion = ''
+}
+
+// Copies the jars into the Processing sketch's code/ folder, where
+// Processing picks them up automatically.
+tasks.register('installToSketch', Copy) {
+  dependsOn jar
+  from jar
+  from(configurations.runtimeClasspath) { include 'json-*.jar' }
+  into "${rootDir}/../WaveGenerator/code"
+}

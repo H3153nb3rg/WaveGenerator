@@ -6,6 +6,10 @@
 //   E  export PNG + JSON   S  save JSON only           L  load JSON / PNG
 //   M  export MP4          SPACE  play / pause         Z / Y  undo / redo
 //   P  palette from clipboard  G  generate a harmony palette
+//   A  microphone on / off (layers with "Schall-Stärke" > 0 react)
+//
+// The wave maths, model and sound analysis are in ../wavecore (pure Java,
+// shared with the Android app); code/wavecore.jar is its build.
 //
 // Batch mode (no windows), e.g. for re-rendering a saved JSON:
 //   processing cli --sketch=WaveGenerator --run --batch in.json [outDir]
@@ -31,9 +35,11 @@ import java.awt.geom.Ellipse2D;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import javax.sound.sampled.*;
+import wavegen.core.*;
+import wavegen.core.sound.*;
 
-final String APP_VERSION = "0.1.0";
-final String SCHEMA = "wavegen/1";
+final String APP_VERSION = WaveCore.VERSION;
 
 Composition comp;
 Renderer renderer = new Renderer();
@@ -78,7 +84,7 @@ void setup() {
   surface.setTitle("WaveGenerator " + APP_VERSION + " – Vorschau");
   surface.setResizable(true);
   surface.setLocation(980, 10);
-  comp = defaultComposition(palettes.get("Spektrum weich"));
+  comp = Composition.createDefault(palettes.get("Spektrum weich"));
   history = new History();
   history.push(comp);
 
@@ -115,6 +121,11 @@ void draw() {
   }
   lastFrameMs = now;
 
+  if (mic.running) {
+    mic.applySettings();
+    if (comp.usesSound()) dirty = true;
+  }
+
   if (width != lastWinW || height != lastWinH) { dirty = true; lastWinW = width; lastWinH = height; }
   if (dirty) {
     renderPreview();
@@ -139,7 +150,7 @@ void renderPreview() {
   }
   long t0 = System.nanoTime();
   Graphics2D g2 = previewBuf.createGraphics();
-  renderer.render(comp, g2, w / (double) comp.fullW(), animT);
+  renderer.render(comp, g2, w / (double) comp.fullW(), animT, mic.source());
   g2.dispose();
   previewBuf.getRGB(0, 0, w, h, previewImg.pixels, 0, w);
   previewImg.updatePixels();
@@ -168,7 +179,8 @@ void drawHud() {
     + " mm  +" + nf(comp.bleedMm, 0, 1) + " mm Beschnitt  " + comp.dpi + " dpi = " + comp.pxW() + " x " + comp.pxH() + " px";
   text(fmt, 20, height - 30);
   String line2 = "Seed " + comp.seed + "   Vorschau " + nf(lastRenderMs, 0, 0) + " ms"
-    + (playing ? "   ▶ " + nf((float) (animT * comp.loopSeconds), 0, 1) + " s" : "");
+    + (playing ? "   ▶ " + nf((float) (animT * comp.loopSeconds), 0, 1) + " s" : "")
+    + (mic.running ? "   ♪ " + mic.deviceName : "");
   String st = jobBusy || jobStatus.length() > 0 ? jobStatus : status;
   text(line2 + (st.length() > 0 ? "   |   " + st : ""), 20, height - 12);
   if (jobBusy) {
@@ -226,18 +238,25 @@ void variation(float amount) {
 
 void exportPng() {
   final Composition c = comp.copy();
+  SoundSnapshot snap = soundSnapshot(c);
+  if (snap != null) c.sound = snap;   // the still keeps the sound of this moment
   startPngExport(c, animT, exportDir(), null);
 }
 
 void saveJsonOnly() {
-  JSONObject j = comp.toJSON();
-  File f = new File(exportDir(), baseName(comp) + ".json");
-  saveStrings(f.getAbsolutePath(), new String[] { j.format(2) });
+  Composition c = comp.copy();
+  SoundSnapshot snap = soundSnapshot(c);
+  if (snap != null) c.sound = snap;
+  File f = new File(exportDir(), baseName(c) + ".json");
+  saveStrings(f.getAbsolutePath(), new String[] { c.toJsonString(2) });
   status = "JSON gespeichert: " + f.getName();
 }
 
 void exportVideo() {
-  startVideoExport(comp.copy(), exportDir());
+  Composition c = comp.copy();
+  SoundSnapshot snap = soundSnapshot(c);
+  if (snap != null) c.sound = snap;
+  startVideoExport(c, exportDir());
 }
 
 void loadDialog() {
@@ -323,6 +342,7 @@ void handleKey(char key0) {
   else if (k == 'y') redo();
   else if (k == 'p') importPaletteClipboard();
   else if (k == 'g') generatePaletteNow();
+  else if (k == 'a') toggleMic();
 }
 
 // ---------- undo history ----------
@@ -332,9 +352,7 @@ class History {
   int index = -1;
 
   String snapshot(Composition c) {
-    JSONObject o = c.toJSON();
-    o.remove("created");
-    return o.toString();
+    return c.toStableJsonString();
   }
 
   void push(Composition c) {
@@ -358,12 +376,12 @@ class History {
     if (changeMs > 0) { push(comp); changeMs = 0; }
     if (index <= 0) return null;
     index--;
-    return compositionFromJSON(parseJSONObject(states.get(index)));
+    return Composition.fromJsonString(states.get(index));
   }
 
   Composition redo() {
     if (index >= states.size() - 1) return null;
     index++;
-    return compositionFromJSON(parseJSONObject(states.get(index)));
+    return Composition.fromJsonString(states.get(index));
   }
 }

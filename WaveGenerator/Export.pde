@@ -1,5 +1,6 @@
 // PNG export (with dpi and parameters embedded), sidecar JSON,
 // re-import from JSON or PNG, and MP4 export through ffmpeg.
+// (processing.data.JSONObject is written out in full: the org.json jar in code/ has a class of the same name.)
 
 import javax.imageio.ImageIO;
 import javax.imageio.ImageWriter;
@@ -116,13 +117,12 @@ Composition loadCompositionFile(File f) throws IOException {
   } else {
     text = new String(java.nio.file.Files.readAllBytes(f.toPath()), "UTF-8");
   }
-  JSONObject o = parseJSONObject(text);
+  processing.data.JSONObject o = parseJSONObject(text);
   if (o == null) throw new IOException("JSON nicht lesbar");
-  JSONObject check = o;
   if (o.hasKey("appVersion") && !o.getString("appVersion").equals(APP_VERSION)) {
-    println("Hinweis: Datei stammt von Version " + o.getString("appVersion") + ", aktuell " + APP_VERSION + ". Das Bild kann minimal abweichen.");
+    println("Hinweis: Datei stammt von Version " + o.getString("appVersion") + ", aktuell " + APP_VERSION + ".");
   }
-  return compositionFromJSON(check);
+  return Composition.fromJsonString(text);
 }
 
 // ---------- PNG + JSON export job ----------
@@ -159,12 +159,12 @@ File exportPngNow(Composition c, double anim, File outDir) throws IOException {
   jobProgress = 0.1;
   BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
   Graphics2D g2 = img.createGraphics();
-  renderer.render(c, g2, w / (double) c.fullW(), anim);
+  renderer.render(c, g2, w / (double) c.fullW(), anim, null);   // sound: c.sound snapshot, if any
   g2.dispose();
 
   jobStatus = "Schreibe PNG …";
   jobProgress = 0.6;
-  JSONObject j = c.toJSON();
+  processing.data.JSONObject j = parseJSONObject(c.toJsonString(0));
   j.setFloat("animationPhase", (float) anim);
   String json = j.toString();
   File png = new File(outDir, base + ".png");
@@ -196,7 +196,7 @@ String findFfmpeg() {
   File cfg = new File(dataPath("config.json"));
   if (cfg.exists()) {
     try {
-      JSONObject o = loadJSONObject(cfg);
+      processing.data.JSONObject o = loadJSONObject(cfg);
       if (o.hasKey("ffmpeg") && o.getString("ffmpeg").length() > 0) return o.getString("ffmpeg");
     } catch (Exception e) { }
   }
@@ -253,7 +253,7 @@ File exportVideoNow(Composition c, File outDir) throws Exception {
   try {
     for (int fr = 0; fr < frames; fr++) {
       double anim = (fr % framesPerLoop) / (double) framesPerLoop;
-      BufferedImage img = renderer.renderImage(c, w, h, anim);
+      BufferedImage img = renderer.renderImage(c, w, h, anim, null);
       int[] px = ((DataBufferInt) img.getRaster().getDataBuffer()).getData();
       bb.clear();
       bb.asIntBuffer().put(px);
@@ -267,8 +267,7 @@ File exportVideoNow(Composition c, File outDir) throws Exception {
   int code = proc.waitFor();
   if (code != 0) throw new IOException("ffmpeg Fehlercode " + code + ", siehe " + log.getName());
   log.delete();
-  JSONObject j = c.toJSON();
-  saveStrings(new File(outDir, base + ".json").getAbsolutePath(), new String[] { j.format(2) });
+  saveStrings(new File(outDir, base + ".json").getAbsolutePath(), new String[] { c.toJsonString(2) });
   jobStatus = "Video gespeichert: " + mp4.getName() + " (" + (System.currentTimeMillis() - t0) / 1000 + " s)";
   println(jobStatus);
   return mp4;

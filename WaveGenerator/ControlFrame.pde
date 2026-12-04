@@ -27,11 +27,13 @@ class ControlFrame extends PApplet {
     cp5.addTab("layer").setLabel("Layer").activateEvent(true).setId(1);
     cp5.addTab("palette").setLabel("Palette").activateEvent(true).setId(2);
     cp5.addTab("export").setLabel("Export").activateEvent(true).setId(3);
+    cp5.addTab("sound").setLabel("Schall").activateEvent(true).setId(4);
 
     buildImageTab();
     buildLayerTab();
     buildPaletteTab();
     buildExportTab();
+    buildSoundTab();
 
     cp5.addListener(new ControlListener() {
       public void controlEvent(ControlEvent e) { onEvent(e); }
@@ -103,7 +105,8 @@ class ControlFrame extends PApplet {
       + "R neuer Seed · X alles würfeln · V Variation\n"
       + "E PNG + JSON · S JSON · L laden · M MP4\n"
       + "Leertaste Animation · Z/Y Undo/Redo\n"
-      + "P Palette aus Zwischenablage · G Palette generieren")
+      + "P Palette aus Zwischenablage · G Palette generieren\n"
+      + "A Mikrofon an / aus")
       .setPosition(6, 714).setColorValue(0xffaaaaaa).moveTo(t);
   }
 
@@ -184,6 +187,38 @@ class ControlFrame extends PApplet {
     slider("c_fps", "fps", 12, 60, 190, 218, 150, t);
     slider("c_loops", "Wiederholungen", 1, 10, 190, 238, 150, t).setNumberOfTickMarks(10).snapToTickMarks(true).showTickMarks(false);
     button("c_exportMp4", "MP4 exportieren (M)", 190, 270, 150, t);
+  }
+
+  void buildSoundTab() {
+    String t = "sound";
+    heading("h_mic", "EINGANG", 10, 30, t);
+    cp5.addToggle("c_micOn").setPosition(10, 48).setSize(30, 14).setLabel("Mikrofon an (A)").moveTo(t);
+    ScrollableList dl = cp5.addScrollableList("c_micDevice").setPosition(120, 48).setSize(385, 20)
+      .setBarHeight(20).setItemHeight(18).setType(ScrollableList.DROPDOWN).setLabel("Gerät: Standard-Eingang").moveTo(t);
+    dl.close();
+    slider("c_micSens", "Empfindlichkeit", 0.2, 5, 10, 100, 250, t);
+    slider("c_micSmooth", "Glättung", 0, 0.95, 10, 120, 250, t);
+    button("c_sndLayer", "Aktuellen Layer auf Schall stellen", 10, 150, 250, t);
+    button("c_sndOff", "Schall bei allen Layern aus", 270, 150, 235, t);
+    cp5.addTextlabel("h_sndHelp").setText(
+      "Die Lautstärke des gewählten Bands treibt die Amplitude der Hauptwelle.\n"
+      + "Die übrigen Linien übernehmen sie zeitversetzt und gedämpft.\n"
+      + "Einstellungen je Layer: Reiter Layer, Gruppe SCHALL (Stärke 0 = aus).\n\n"
+      + "Musik vom Rechner statt Mikrofon: einen Loopback-Eingang wählen,\n"
+      + "Windows: \"Stereomix\" aktivieren, macOS: BlackHole installieren.\n\n"
+      + "PNG-Export friert den Schall des Moments ein (steht im JSON),\n"
+      + "das Bild lässt sich so exakt wieder erzeugen.")
+      .setPosition(6, 190).setColorValue(0xffaaaaaa).moveTo(t);
+    refreshDevices();
+  }
+
+  void refreshDevices() {
+    ScrollableList dl = cp5.get(ScrollableList.class, "c_micDevice");
+    dl.clear();
+    dl.addItem("Standard-Eingang", 0);
+    ArrayList<String> ds = app.mic.devices();
+    for (int k = 0; k < ds.size(); k++) dl.addItem(ds.get(k), k + 1);
+    dl.setSize(385, 20 + Math.min(12, ds.size() + 1) * 18);
   }
 
   // ---------------- per-layer parameter sliders ----------------
@@ -294,6 +329,10 @@ class ControlFrame extends PApplet {
       cp5.get(Toggle.class, "c_genRandomHue").setValue(app.genRandomHue ? 1 : 0);
       cp5.get(Slider.class, "c_fps").setValue(c.videoFps);
       cp5.get(Slider.class, "c_loops").setValue(c.videoLoops);
+      cp5.get(Toggle.class, "c_micOn").setValue(app.mic.running ? 1 : 0);
+      cp5.get(Slider.class, "c_micSens").setValue(app.micSensitivity);
+      cp5.get(Slider.class, "c_micSmooth").setValue(app.micSmoothing);
+      cp5.get(ScrollableList.class, "c_micDevice").setLabel("Gerät: " + (app.micDevice.length() == 0 ? "Standard-Eingang" : app.micDevice));
     } finally {
       syncing = false;
     }
@@ -367,8 +406,7 @@ class ControlFrame extends PApplet {
     case "c_addParticles": addLayer("Particles"); break;
     case "c_dup":
       if (l != null) {
-        WaveLayer d = createLayer(l.type());
-        d.loadJSON(l.toJSON());
+        WaveLayer d = l.copy();
         d.id = c.nextLayerId();
         c.layers.add(app.selectedLayer + 1, d);
         app.selectedLayer++;
@@ -414,8 +452,14 @@ class ControlFrame extends PApplet {
     case "c_palReverse": Collections.reverse(c.palette.cols); app.uiDirty = true; app.changed(); break;
     case "c_palRotate": Collections.rotate(c.palette.cols, 1); app.uiDirty = true; app.changed(); break;
     case "c_palReload": app.palettes.reload(); app.uiDirty = true; break;
-    case "c_palExpGpl": app.writeGpl(c.palette, new File(app.exportDir(), slug(c.palette.name) + ".gpl")); app.status = "Palette als .gpl im Export-Ordner"; break;
-    case "c_palExpTxt": app.writeHexTxt(c.palette, new File(app.exportDir(), slug(c.palette.name) + ".txt")); app.status = "Palette als .txt im Export-Ordner"; break;
+    case "c_palExpGpl":
+      try { app.writeGpl(c.palette, new File(app.exportDir(), slug(c.palette.name) + ".gpl")); app.status = "Palette als .gpl im Export-Ordner"; }
+      catch (IOException ex) { app.status = "GPL-Export fehlgeschlagen: " + ex.getMessage(); }
+      break;
+    case "c_palExpTxt":
+      try { app.writeHexTxt(c.palette, new File(app.exportDir(), slug(c.palette.name) + ".txt")); app.status = "Palette als .txt im Export-Ordner"; }
+      catch (IOException ex) { app.status = "TXT-Export fehlgeschlagen: " + ex.getMessage(); }
+      break;
     case "c_palExpAse":
       try { app.writeAse(c.palette, new File(app.exportDir(), slug(c.palette.name) + ".ase")); app.status = "Palette als .ase im Export-Ordner"; }
       catch (IOException ex) { app.status = "ASE-Export fehlgeschlagen: " + ex.getMessage(); }
@@ -447,6 +491,32 @@ class ControlFrame extends PApplet {
     case "c_fps": c.videoFps = Math.round(v); app.changed(); break;
     case "c_loops": c.videoLoops = Math.round(v); app.changed(); break;
     case "c_exportMp4": app.exportVideo(); break;
+
+    case "c_micOn": if ((v > 0.5) != app.mic.running) app.toggleMic(); break;
+    case "c_micDevice": {
+      Map<String, Object> item = cp5.get(ScrollableList.class, "c_micDevice").getItem((int) v);
+      app.micDevice = (int) v == 0 ? "" : item.get("name").toString();
+      if (app.mic.running) { app.mic.stop(); app.toggleMic(); }
+      app.uiDirty = true;
+      break;
+    }
+    case "c_micSens": app.micSensitivity = v; break;
+    case "c_micSmooth": app.micSmoothing = v; break;
+    case "c_sndLayer":
+      if (l != null) {
+        l.set("sndAmount", 1.5);
+        l.set("sndFloor", 0.25);
+        app.layersChanged = true;
+        app.changed();
+        app.status = "Layer " + l.id + " reagiert auf Schall (Regler unter Layer → SCHALL)";
+        if (!app.mic.running) app.toggleMic();   // its message replaces the line above
+      }
+      break;
+    case "c_sndOff":
+      for (WaveLayer x : c.layers) x.set("sndAmount", 0);
+      app.layersChanged = true;
+      app.changed();
+      break;
     default: break;
     }
   }
@@ -489,6 +559,7 @@ class ControlFrame extends PApplet {
     String tab = cp5.getWindow().getCurrentTab().getName();
     if (tab.equals("palette")) drawPalette();
     if (tab.equals("export")) drawExportInfo();
+    if (tab.equals("sound")) drawSound();
   }
 
   void drawPalette() {
@@ -535,6 +606,37 @@ class ControlFrame extends PApplet {
       fill(120, 200, 255);
       rect(10, 430, 495 * app.jobProgress, 6);
     }
+  }
+
+  // band meters and the last 4 s of each band
+  void drawSound() {
+    int x = 10, y = 340, w = 495, rowH = 46;
+    SoundSource s = app.mic.source();
+    textSize(11);
+    for (int b = 0; b < SoundSource.BANDS; b++) {
+      int yy = y + b * (rowH + 10);
+      noStroke();
+      fill(48);
+      rect(x, yy, w, rowH);
+      fill(200);
+      text(SoundSource.BAND_NAMES[b], x, yy - 3);
+      if (s == null) continue;
+      stroke(120, 200, 255);
+      noFill();
+      beginShape();
+      for (int k = 0; k <= 240; k++) {
+        float lv = s.level(b, (240 - k) / 60.0);
+        vertex(x + 60 + (w - 60) * k / 240f, yy + rowH - 2 - lv * (rowH - 4));
+      }
+      endShape();
+      noStroke();
+      fill(120, 200, 255);
+      float now = s.level(b, 0);
+      rect(x, yy + rowH * (1 - now), 50, rowH * now);
+    }
+    fill(170);
+    text(s == null ? "Mikrofon aus" + (app.mic.error.length() > 0 ? " (" + app.mic.error + ")" : "")
+      : "Links: jetzt · rechts: die letzten 4 Sekunden", x, y + 4 * (rowH + 10) + 4);
   }
 
   public void keyPressed() {

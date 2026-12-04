@@ -1,11 +1,16 @@
-// Seeded 3D gradient noise (improved Perlin). Each layer owns its own
-// instance, so layers never influence each other's randomness.
-// Returns values roughly in [-1, 1].
+package wavegen.core;
 
-class Noise3 {
-  int[] perm = new int[512];
+import java.util.Random;
 
-  Noise3(long seed) {
+/**
+ * Seeded 3D gradient noise (improved Perlin). Each layer owns its own
+ * instance, so layers never influence each other's randomness.
+ * Returns values roughly in [-1, 1].
+ */
+public final class Noise3 {
+  private final int[] perm = new int[512];
+
+  public Noise3(long seed) {
     int[] p = new int[256];
     for (int i = 0; i < 256; i++) p[i] = i;
     Random r = new Random(seed);
@@ -16,17 +21,17 @@ class Noise3 {
     for (int i = 0; i < 512; i++) perm[i] = p[i & 255];
   }
 
-  double fade(double t) { return t * t * t * (t * (t * 6 - 15) + 10); }
-  double lerpD(double t, double a, double b) { return a + t * (b - a); }
+  private double fade(double t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+  private double lerpD(double t, double a, double b) { return a + t * (b - a); }
 
-  double grad(int hash, double x, double y, double z) {
+  private double grad(int hash, double x, double y, double z) {
     int h = hash & 15;
     double u = h < 8 ? x : y;
     double v = h < 4 ? y : (h == 12 || h == 14 ? x : z);
     return ((h & 1) == 0 ? u : -u) + ((h & 2) == 0 ? v : -v);
   }
 
-  double noise(double x, double y, double z) {
+  public double noise(double x, double y, double z) {
     int X = (int) Math.floor(x) & 255, Y = (int) Math.floor(y) & 255, Z = (int) Math.floor(z) & 255;
     x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
     double u = fade(x), v = fade(y), w = fade(z);
@@ -40,15 +45,7 @@ class Noise3 {
   }
 
   // Two octaves, still roughly in [-1, 1].
-  double fbm(double x, double y, double z) {
-    return (noise(x, y, z) + 0.5 * noise(x * 2.03 + 17.1, y * 2.03 + 3.7, z * 2.03 + 9.2)) / 1.5;
+  public double fbm(double x, double y, double z) {
+    return (noise(x, y, z) + 0.5f * noise(x * 2.03f + 17.1f, y * 2.03f + 3.7f, z * 2.03f + 9.2f)) / 1.5f;
   }
-}
-
-// SplitMix64: turns any seed into a well mixed 64-bit value.
-long mixSeed(long x) {
-  long z = x + 0x9E3779B97F4A7C15L;
-  z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
-  z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
-  return z ^ (z >>> 31);
 }
