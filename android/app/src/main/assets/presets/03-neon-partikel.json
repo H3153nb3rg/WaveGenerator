@@ -1,0 +1,90 @@
+{
+  "schema": "wavegen/1",
+  "appVersion": "0.2.0",
+  "seed": 48151623,
+  "created": "2026-12-04T10:41:18Z",
+  "background": {
+    "color2": "#07131C",
+    "color": "#07131C",
+    "grain": {
+      "amount": 0,
+      "tone": 0,
+      "sizeMm": 0.25
+    },
+    "type": "solid"
+  },
+  "format": {
+    "orientation": "landscape",
+    "bleedMm": 0,
+    "name": "Eigenes",
+    "pixelHeight": 2395,
+    "dpi": 360,
+    "pixelWidth": 4252,
+    "widthMm": 169,
+    "heightMm": 300
+  },
+  "layers": [{
+    "visible": true,
+    "id": "L1",
+    "seedOffset": 0,
+    "type": "Particles",
+    "opacity": 1,
+    "locked": [],
+    "params": {
+      "centerY": 0.5,
+      "swellFreq": 2,
+      "dotSize": 2.4,
+      "tilt": 58,
+      "noiseScale": 2,
+      "swell": 0.25,
+      "lineAlpha": 0,
+      "lineWidth": 0.15,
+      "fieldD": 1,
+      "mode": 0,
+      "animNoise": 0.6,
+      "rotZ": 8,
+      "dotAlpha": 0.9,
+      "fieldW": 1.3,
+      "perspective": 2,
+      "sizeVar": 0,
+      "terraces": 8,
+      "cols": 56,
+      "ridgePow": 3,
+      "flow": 0,
+      "height": 45,
+      "animPhase": 1,
+      "sndFloor": 0.3,
+      "colorMode": 0,
+      "sndDamp": 0.25,
+      "rows": 34,
+      "sndAmount": 1.8,
+      "colorCycles": 1,
+      "colorShift": 0,
+      "jitter": 0,
+      "dropout": 0,
+      "sndFrom": 0,
+      "sizeByDepth": 0.8,
+      "sndBand": 1,
+      "sndDelay": 1.6,
+      "fog": 0.2
+    }
+  }],
+  "palette": {
+    "interpolation": "oklab",
+    "name": "Neon",
+    "colors": [
+      "#FF2E88",
+      "#FF8A00",
+      "#F9F871",
+      "#00F5A0",
+      "#00C2FF",
+      "#7B2FF7"
+    ]
+  },
+  "animation": {
+    "loopSeconds": 12,
+    "videoPreset": 0,
+    "fps": 30,
+    "loops": 1
+  }
+}
