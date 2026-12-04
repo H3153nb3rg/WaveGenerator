@@ -122,6 +122,7 @@ class ControlFrame extends PApplet {
     button("c_layerVariation", "Layer variieren", 380, 120, 125, t);
     button("c_layerSeed", "Neuer Layer-Seed", 245, 144, 125, t);
     button("c_layerPalOwn", "Eigene Palette", 380, 144, 125, t);
+    button("c_addParticles", "+ Partikelfeld", 245, 168, 125, t);
     button("c_layerPalGlobal", "Globale Palette", 380, 168, 125, t);
     cp5.addToggle("c_visible").setPosition(10, 190).setSize(30, 14).setLabel("sichtbar").moveTo(t);
     slider("c_opacity", "Layer-Deckkraft", 0, 1, 60, 190, 170, t);
@@ -354,6 +355,7 @@ class ControlFrame extends PApplet {
     case "c_layers": app.selectedLayer = (int) v; app.layersChanged = true; app.uiDirty = true; break;
     case "c_addLines": addLayer("LineBundle"); break;
     case "c_addRibbons": addLayer("Ribbons"); break;
+    case "c_addParticles": addLayer("Particles"); break;
     case "c_dup":
       if (l != null) {
         WaveLayer d = createLayer(l.type());

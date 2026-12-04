@@ -60,6 +60,15 @@ Skizzen-Durchgänge. Farbmodi: Verlauf entlang x, je Linie, zufällig, diagonal.
 **Bänder:** transparente, verdrehte Flächenbänder mit Kantenlinien und Innenlinien,
 Farbverlauf entlang x (wie im Referenzbild). *Weiche Kanten* und *Kanten-Zittern* machen sie weicher und unregelmäßiger.
 
+**Partikelfeld:** ein Raster aus Punkten, das per Noise zu einem 3D-Höhenfeld angehoben und
+durch eine geneigte Perspektiv-Kamera gezeigt wird. Drei Formen: organisch (weiche Welle),
+Terrassen (Höhenstufen) und Kämme (scharfe Grate, „ridged noise"). Dazu Dünung, Nebel nach hinten,
+Punktgröße nach Nähe, optionale Linien quer, Raster-Zittern und Lücken. Farbe nach Höhe, x-Position oder Tiefe.
+
+| Organisch | Terrassen | Kämme (mit Linien) |
+| --- | --- | --- |
+| ![](docs/beispiele/partikel-organisch.png) | ![](docs/beispiele/partikel-terrassen.png) | ![](docs/beispiele/partikel-kaemme.png) |
+
 Alle Maße sind Millimeter. Die Vorschau und ein 360-dpi-Druck zeigen deshalb dasselbe Bild.
 
 ## Reproduzierbarkeit
