@@ -17,6 +17,15 @@ public final class SceneRenderer {
    * @param sound   live sound, or null to use the composition's frozen snapshot (if any)
    */
   public static void render(Composition c, WaveCanvas g, double pxPerMm, double anim, SoundSource sound) {
+    render(c, g, pxPerMm, anim, sound, 1.5);
+  }
+
+  /**
+   * Like {@link #render(Composition, WaveCanvas, double, double, SoundSource)}, with the
+   * sampling step along the waves in pixels: 1.5 for print quality, 3 to 5 for fast
+   * live animation on a phone (fewer points per line, same shapes).
+   */
+  public static void render(Composition c, WaveCanvas g, double pxPerMm, double anim, SoundSource sound, double stepPx) {
     g.save();
     g.scale(pxPerMm);
     double W = c.fullW(), H = c.fullH();
@@ -30,7 +39,7 @@ public final class SceneRenderer {
       ctx.canvas = g;
       ctx.W = W; ctx.H = H;
       ctx.pxPerMm = pxPerMm;
-      ctx.stepMm = Math.max(0.12f, 1.5f / pxPerMm);
+      ctx.stepMm = stepPx == 1.5 ? Math.max(0.12f, 1.5f / pxPerMm) : Math.max(0.12f, stepPx / pxPerMm);
       ctx.anim = anim;
       ctx.seed = l.layerSeed(c.seed);
       ctx.pal = c.paletteFor(l);

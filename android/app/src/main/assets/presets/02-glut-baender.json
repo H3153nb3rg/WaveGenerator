@@ -1,0 +1,91 @@
+{
+  "schema": "wavegen/1",
+  "appVersion": "0.2.0",
+  "seed": 48151623,
+  "created": "2026-12-04T10:41:18Z",
+  "background": {
+    "color2": "#120A0A",
+    "color": "#120A0A",
+    "grain": {
+      "amount": 0,
+      "tone": 0,
+      "sizeMm": 0.25
+    },
+    "type": "solid"
+  },
+  "format": {
+    "orientation": "landscape",
+    "bleedMm": 0,
+    "name": "Eigenes",
+    "pixelHeight": 2395,
+    "dpi": 360,
+    "pixelWidth": 4252,
+    "widthMm": 169,
+    "heightMm": 300
+  },
+  "layers": [{
+    "visible": true,
+    "id": "L1",
+    "seedOffset": 0,
+    "type": "Ribbons",
+    "opacity": 1,
+    "locked": [],
+    "params": {
+      "taper": 0,
+      "centerY": 0.5,
+      "innerAlpha": 0.25,
+      "thickness": 45,
+      "fillAlpha": 0.22,
+      "cycles": 1.8,
+      "noiseScale": 1.2,
+      "noiseAmp": 8,
+      "innerLines": 4,
+      "amplitude": 35,
+      "jitterFreq": 120,
+      "animNoise": 0.3,
+      "yScatter": 25,
+      "edgeAlpha": 0.35,
+      "phaseSpread": 0.18,
+      "ampSpread": 0.35,
+      "animPhase": 1,
+      "phase": 0,
+      "edgeJitter": 0.3,
+      "twistFreq": 1.4,
+      "edgeWidth": 0.25,
+      "sndFloor": 0.35,
+      "rotation": 0,
+      "count": 8,
+      "thickVar": 0.4,
+      "colorMode": 0,
+      "h2freq": 2.1,
+      "sndDamp": 0.3,
+      "h2amp": 0.25,
+      "sndAmount": 1.6,
+      "colorCycles": 1,
+      "colorShift": 0,
+      "innerWidth": 0.15,
+      "sndFrom": 1,
+      "sndBand": 1,
+      "twist": 0.65,
+      "sndDelay": 0.8,
+      "fuzz": 0
+    }
+  }],
+  "palette": {
+    "interpolation": "oklab",
+    "name": "Glut",
+    "colors": [
+      "#3B0A0A",
+      "#8C1C13",
+      "#D7431F",
+      "#F28C28",
+      "#FFD166"
+    ]
+  },
+  "animation": {
+    "loopSeconds": 12,
+    "videoPreset": 0,
+    "fps": 30,
+    "loops": 1
+  }
+}

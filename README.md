@@ -113,6 +113,8 @@ Jedes Band regelt sich selbst auf seine Spitzen der letzten Sekunden ein, *Empfi
 *Synthetischer Beat (Bass, alle 0,5 s): die Schläge laufen von der vorderen Linie durch die Schar.
 Parameter in [`schall.json`](docs/beispiele/schall.json).*
 
+Die gleichen Wellen laufen als Vollbild-Animation auch auf dem Handy, siehe [Android-App](android/README.md).
+
 ## Reproduzierbarkeit
 
 - Jedes Bild ist vollständig durch das JSON beschrieben: Format, Seed, Hintergrund, Palette
@@ -163,6 +165,7 @@ Je Layer steuern *Phasen-Zyklen je Loop* und *Noise-Drift je Loop* die Bewegung.
 | --- | --- |
 | `wavecore/` | Reines Java-Modul: Modell, Wellen-Mathematik aller Layer, Paletten, JSON, Audio-Analyse. Kein Processing, kein AWT. Wird von der Android-App mitbenutzt. Details in [wavecore/README.md](wavecore/README.md). |
 | `WaveGenerator/` | Processing-Sketch: Fenster, Bedienung, Java2D-Zeichenfläche, PNG/MP4-Export, Mikrofon. |
+| `android/` | Android-App: Vollbild-Animation mit Mikrofon, Presets, lädt JSON/PNG vom Desktop. Details in [android/README.md](android/README.md). |
 | `WaveGenerator/code/` | `wavecore.jar` und `json-*.jar`, gebaut mit `cd wavecore && ./gradlew installToSketch`. |
 
 ## Beispiele

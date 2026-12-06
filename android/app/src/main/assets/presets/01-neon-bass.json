@@ -1,0 +1,102 @@
+{
+  "schema": "wavegen/1",
+  "appVersion": "0.2.0",
+  "seed": 48151623,
+  "created": "2026-12-04T10:41:17Z",
+  "background": {
+    "color2": "#0E1118",
+    "color": "#0E1118",
+    "grain": {
+      "amount": 0,
+      "tone": 0,
+      "sizeMm": 0.25
+    },
+    "type": "solid"
+  },
+  "format": {
+    "orientation": "landscape",
+    "bleedMm": 0,
+    "name": "Eigenes",
+    "pixelHeight": 2395,
+    "dpi": 360,
+    "pixelWidth": 4252,
+    "widthMm": 169,
+    "heightMm": 300
+  },
+  "layers": [{
+    "visible": true,
+    "id": "L1",
+    "seedOffset": 0,
+    "type": "LineBundle",
+    "opacity": 1,
+    "locked": [],
+    "params": {
+      "taper": 0,
+      "centerY": 0.5,
+      "strokeMax": 0.6,
+      "noiseLine": 0.8,
+      "cycles": 2.2,
+      "h3amp": 0.12,
+      "noiseScale": 1.5,
+      "noiseAmp": 5,
+      "amplitude": 40,
+      "jitterFreq": 120,
+      "passes": 1,
+      "animNoise": 0.2,
+      "dampStart": 0,
+      "phaseSpread": 0.1,
+      "ampSpread": 0,
+      "alphaMax": 0.9,
+      "animPhase": 1,
+      "phase": 0,
+      "twistFreq": 1.1,
+      "dampDir": 0,
+      "lineDamp": 0,
+      "sndFloor": 0.12,
+      "rotation": 0,
+      "count": 70,
+      "dampNoise": 1,
+      "dropScale": 6,
+      "colorMode": 1,
+      "h2freq": 2.3,
+      "sndDamp": 0.35,
+      "h2amp": 0.3,
+      "damping": 0,
+      "alphaMin": 0.55,
+      "sndAmount": 2.2,
+      "colorCycles": 1,
+      "spread": 110,
+      "colorShift": 0,
+      "strokeNoise": 0,
+      "delay": 0,
+      "jitter": 0.1,
+      "strokeMin": 0.15,
+      "h3freq": 4.7,
+      "dropout": 0,
+      "sndFrom": 0,
+      "passOffset": 0.4,
+      "sndBand": 1,
+      "twist": 0.2,
+      "sndDelay": 1.4,
+      "warp": 0.15
+    }
+  }],
+  "palette": {
+    "interpolation": "oklab",
+    "name": "Neon",
+    "colors": [
+      "#FF2E88",
+      "#FF8A00",
+      "#F9F871",
+      "#00F5A0",
+      "#00C2FF",
+      "#7B2FF7"
+    ]
+  },
+  "animation": {
+    "loopSeconds": 12,
+    "videoPreset": 0,
+    "fps": 30,
+    "loops": 1
+  }
+}
