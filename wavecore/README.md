@@ -7,7 +7,8 @@ die Android-App bindet es als Gradle-Modul ein. Beide rendern damit exakt diesel
 | Paket / Klasse | Inhalt |
 | --- | --- |
 | `Composition` | Das ganze Bild: Format, Seed, Hintergrund, Palette, Layer, JSON lesen und schreiben |
-| `WaveLayer`, `LineBundleLayer`, `RibbonLayer`, `ParticleLayer` | Parameter (`ParamDef`) und Wellenberechnung je Layer-Typ |
+| `WaveLayer`, `LineBundleLayer`, `RibbonLayer`, `ParticleLayer`, `SignalLayer`, `BarsLayer`, `AreasLayer` | Parameter (`ParamDef`) und Wellenberechnung je Layer-Typ |
+| `Shapes` | Gemeinsame Bausteine der neuen Layer: Hüllkurve, Zufallshöhen mit nahtloser Loop-Bewegung, Glüh-Strich |
 | `SceneRenderer` | Zeichnet eine Composition auf eine `WaveCanvas` |
 | `WaveCanvas` | Schnittstelle zur Zeichenfläche (Desktop: Java2D im Sketch, Android: `android.graphics.Canvas`) |
 | `Palette`, `Colors`, `PaletteGenerator`, `PaletteIO` | Paletten, Oklab, Harmonie-Generator, Import/Export (Text, GPL, ASE) |
