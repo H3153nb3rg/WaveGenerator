@@ -1,0 +1,93 @@
+{
+  "schema": "wavegen/1",
+  "appVersion": "0.2.0",
+  "seed": 48151623,
+  "created": "2026-12-10T14:46:16Z",
+  "background": {
+    "color2": "#07111C",
+    "color": "#07111C",
+    "grain": {
+      "amount": 0,
+      "tone": 0,
+      "sizeMm": 0.25
+    },
+    "type": "solid"
+  },
+  "format": {
+    "orientation": "landscape",
+    "bleedMm": 0,
+    "name": "Eigenes",
+    "pixelHeight": 472,
+    "dpi": 150,
+    "pixelWidth": 945,
+    "widthMm": 80,
+    "heightMm": 160
+  },
+  "layers": [{
+    "visible": true,
+    "id": "L1",
+    "seedOffset": 0,
+    "type": "Signal",
+    "opacity": 1,
+    "locked": [],
+    "params": {
+      "chirp": 0,
+      "centerY": 0.5,
+      "cycles": 30,
+      "noiseScale": 3,
+      "cycleSpread": 0,
+      "lineWidth": 0.25,
+      "noiseAmp": 0,
+      "amplitude": 26,
+      "jitterFreq": 150,
+      "animNoise": 0.5,
+      "alpha": 1,
+      "ampRandom": 0.7,
+      "sharpness": 0.8,
+      "envMode": 1,
+      "phaseSpread": 0.3,
+      "glowWidth": 1,
+      "animPhase": 1,
+      "phase": 0,
+      "margin": 0.12,
+      "shape": 3,
+      "widthSpread": 0,
+      "sndFloor": 1,
+      "rotation": 0,
+      "count": 4,
+      "colorMode": 1,
+      "sndDamp": 0.5,
+      "h2amp": 0.2,
+      "sndAmount": 0,
+      "colorCycles": 1,
+      "coreLight": 0,
+      "spread": 0,
+      "colorShift": 0,
+      "envFloor": 0.08,
+      "jitter": 0.3,
+      "envPow": 0.6,
+      "envPhase": 0,
+      "envPackets": 4,
+      "sndFrom": 0,
+      "sndBand": 1,
+      "glow": 0.25,
+      "sndDelay": 0.6
+    }
+  }],
+  "palette": {
+    "interpolation": "oklab",
+    "name": "05-unruhig",
+    "colors": [
+      "#E8E14D",
+      "#6BE38A",
+      "#FF7A9A",
+      "#8AE0FF"
+    ]
+  },
+  "animation": {
+    "loopSeconds": 10,
+    "videoPreset": 0,
+    "fps": 30,
+    "loops": 1
+  }
+}

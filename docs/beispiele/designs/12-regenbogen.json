@@ -1,0 +1,91 @@
+{
+  "schema": "wavegen/1",
+  "appVersion": "0.2.0",
+  "seed": 48151623,
+  "created": "2026-12-10T14:46:16Z",
+  "background": {
+    "color2": "#07111C",
+    "color": "#07111C",
+    "grain": {
+      "amount": 0,
+      "tone": 0,
+      "sizeMm": 0.25
+    },
+    "type": "solid"
+  },
+  "format": {
+    "orientation": "landscape",
+    "bleedMm": 0,
+    "name": "Eigenes",
+    "pixelHeight": 472,
+    "dpi": 150,
+    "pixelWidth": 945,
+    "widthMm": 80,
+    "heightMm": 160
+  },
+  "layers": [{
+    "visible": true,
+    "id": "L1",
+    "seedOffset": 0,
+    "type": "Ribbons",
+    "opacity": 1,
+    "locked": [],
+    "params": {
+      "taper": 0.4,
+      "centerY": 0.5,
+      "innerAlpha": 0.35,
+      "thickness": 24,
+      "fillAlpha": 0.3,
+      "cycles": 2.5,
+      "noiseScale": 1.2,
+      "noiseAmp": 8,
+      "innerLines": 14,
+      "amplitude": 10,
+      "jitterFreq": 120,
+      "animNoise": 0.3,
+      "yScatter": 3,
+      "edgeAlpha": 0.35,
+      "phaseSpread": 0.18,
+      "ampSpread": 0.35,
+      "animPhase": 1,
+      "phase": 0,
+      "edgeJitter": 0.3,
+      "twistFreq": 1.4,
+      "edgeWidth": 0.25,
+      "sndFloor": 1,
+      "rotation": 0,
+      "count": 6,
+      "thickVar": 0.4,
+      "colorMode": 0,
+      "h2freq": 2.1,
+      "sndDamp": 0.5,
+      "h2amp": 0.25,
+      "sndAmount": 0,
+      "colorCycles": 1,
+      "colorShift": 0,
+      "innerWidth": 0.15,
+      "sndFrom": 0,
+      "sndBand": 1,
+      "twist": 0.4,
+      "sndDelay": 0.6,
+      "fuzz": 0.2
+    }
+  }],
+  "palette": {
+    "interpolation": "oklab",
+    "name": "12-regenbogen",
+    "colors": [
+      "#FF5A1F",
+      "#E0207A",
+      "#9A3FE0",
+      "#3A6BFF",
+      "#3DE0B0"
+    ]
+  },
+  "animation": {
+    "loopSeconds": 10,
+    "videoPreset": 0,
+    "fps": 30,
+    "loops": 1
+  }
+}

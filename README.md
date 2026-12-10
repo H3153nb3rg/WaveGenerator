@@ -87,6 +87,32 @@ Punktgröße nach Nähe, optionale Linien quer, Raster-Zittern und Lücken. Farb
 | --- | --- | --- |
 | ![](docs/beispiele/partikel-organisch.png) | ![](docs/beispiele/partikel-terrassen.png) | ![](docs/beispiele/partikel-kaemme.png) |
 
+**Signallinie:** eine oder wenige leuchtende Linien wie auf einem Oszilloskop. Formen: Sinus,
+Zacken/EKG (scharfe Spitzen mit zufälligen Höhen), Spikes (dichte Audio-Wellenform) und Rauschen.
+*Frequenz-Anstieg* staucht die Schwingung nach rechts (Chirp).
+
+**Balken:** Equalizer-Säulen oder Audio-Haarlinien, stehend, hängend oder gespiegelt um eine Grundlinie.
+Höhen aus Zufall je Balken und weichem Noise, optional in Stufen. Dazu LED-Segmente, Spitzen-Kappen,
+runde Enden, eine glühende Mittellinie. Farbe entlang x, vertikal (Grundlinie → Spitze), nach Höhe oder zufällig.
+
+**Flächen:** geschichtete, transparente Füllungen: Berge auf einer Grundlinie, gespiegelte Spindeln,
+scharfe Spitzen und abwechselnde Blasen. Jede Schicht leicht verschoben in Phase und Frequenz,
+vorne/hinten unterschiedlich hoch und deckend.
+
+Die drei teilen sich zwei Gruppen:
+
+- *Hüllkurve*: formt die Amplitude entlang x. Flach, Glocke, Wellenpakete (die Spindel- und Rauten-Formen) oder Noise.
+- *Glühen*: weicher Schein um Linien, Balken und Kanten (mehrere breite, schwache Striche) und ein heller Kern.
+
+Die Übersicht unten baut die 24 Designs des Referenzbilds aus Linienbündel, Bändern und den drei neuen
+Layern nach. Jedes Feld liegt als JSON in [docs/beispiele/designs/](docs/beispiele/designs/) und lässt sich mit L laden.
+
+![](docs/beispiele/designs/uebersicht.png)
+
+Ein Druckbeispiel (A3 quer) aus Flächen, Balken und Signallinie: [druck-abendglut.json](docs/beispiele/druck-abendglut.json)
+
+![](docs/beispiele/druck-abendglut.png)
+
 Alle Maße sind Millimeter. Die Vorschau und ein 360-dpi-Druck zeigen deshalb dasselbe Bild.
 
 ## Schall

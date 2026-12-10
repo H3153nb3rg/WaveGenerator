@@ -28,4 +28,14 @@ public final class ParamDef {
     System.arraycopy(b, 0, r, a.length, b.length);
     return r;
   }
+
+  /** Concatenates any number of parameter lists. */
+  public static ParamDef[] join(ParamDef[]... parts) {
+    int n = 0;
+    for (ParamDef[] a : parts) n += a.length;
+    ParamDef[] r = new ParamDef[n];
+    int o = 0;
+    for (ParamDef[] a : parts) { System.arraycopy(a, 0, r, o, a.length); o += a.length; }
+    return r;
+  }
 }
