@@ -1,5 +1,6 @@
 package wavegen.android
 
+import android.annotation.StringRes
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
@@ -15,7 +16,11 @@ class MicInput {
     private set
   @Volatile var running = false
     private set
-  var error = ""
+  /** String resource of the last start() failure, 0 if none. */
+  @StringRes var errorRes = 0
+    private set
+  /** System message for the failure, if there was one (shown instead of errorRes). */
+  var errorDetail: String? = null
     private set
 
   var sensitivity = 1.5f
@@ -26,23 +31,28 @@ class MicInput {
   private var record: AudioRecord? = null
   private var thread: Thread? = null
 
+  private fun fail(@StringRes res: Int, detail: String? = null) {
+    errorRes = res
+    errorDetail = detail
+  }
+
   /** Needs the RECORD_AUDIO permission. */
   fun start(): Boolean {
     if (running) return true
     val rate = 44100
     val min = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-    if (min <= 0) { error = "Kein Audioeingang"; return false }
+    if (min <= 0) { fail(R.string.mic_no_input); return false }
     val rec = try {
       // VOICE_RECOGNITION: usually without automatic gain and noise suppression, better for music
       AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate, AudioFormat.CHANNEL_IN_MONO,
         AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 4096) * 2)
     } catch (e: SecurityException) {
-      error = "Keine Mikrofon-Erlaubnis"; return false
+      fail(R.string.mic_no_permission); return false
     } catch (e: IllegalArgumentException) {
-      error = e.message ?: "Mikrofon nicht verfügbar"; return false
+      fail(R.string.mic_unavailable, e.message); return false
     }
     if (rec.state != AudioRecord.STATE_INITIALIZED) {
-      rec.release(); error = "Mikrofon nicht verfügbar"; return false
+      rec.release(); fail(R.string.mic_unavailable); return false
     }
     val an = SoundAnalyzer(rate.toFloat()).also {
       it.sensitivity = sensitivity
@@ -52,7 +62,8 @@ class MicInput {
     record = rec
     rec.startRecording()
     running = true
-    error = ""
+    errorRes = 0
+    errorDetail = null
     thread = Thread({
       val buf = ShortArray(512)
       while (running) {

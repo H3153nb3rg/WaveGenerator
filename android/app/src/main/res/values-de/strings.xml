@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Hinweise und kurze Meldungen (unten links) -->
+  <string name="hint_gestures">Wischen: Preset  ·  Doppeltipp: würfeln  ·  lange drücken: Menü</string>
+  <string name="preset_default">Standard</string>
+  <string name="msg_new_palette">Neu: %1$s</string>
+  <string name="msg_new_seed">Neuer Seed</string>
+  <string name="msg_loaded">Geladen</string>
+  <string name="msg_unreadable">Nicht lesbar: %1$s</string>
+  <string name="msg_sensitivity">Empfindlichkeit %1$.1f</string>
+  <string name="msg_mic_error">Mikrofon: %1$s</string>
+  <string name="msg_no_mic_permission">Ohne Mikrofon: die Wellen laufen ohne Schall</string>
+
+  <!-- Menü (lange drücken) -->
+  <string name="menu_reroll">Neu würfeln (Doppeltipp)</string>
+  <string name="menu_new_seed">Nur neuer Seed</string>
+  <string name="menu_mic_off">Mikrofon aus</string>
+  <string name="menu_mic_on">Mikrofon an</string>
+  <string name="menu_more_sensitive">Empfindlicher</string>
+  <string name="menu_less_sensitive">Weniger empfindlich</string>
+  <string name="menu_quality_fast">Qualität: schnell</string>
+  <string name="menu_quality_high">Qualität: hoch</string>
+  <string name="menu_info_hide">Info ausblenden</string>
+  <string name="menu_info_show">Info einblenden</string>
+  <string name="menu_open_file">Bild laden (JSON oder PNG vom Desktop)</string>
+
+  <!-- Mikrofonfehler -->
+  <string name="mic_no_input">Kein Audioeingang</string>
+  <string name="mic_no_permission">Keine Mikrofon-Erlaubnis</string>
+  <string name="mic_unavailable">Mikrofon nicht verfügbar</string>
+
+  <!-- Info-Einblendung -->
+  <string name="info_mic_off">Mikrofon aus</string>
+  <string name="info_levels">Pegel %1$.2f  Bass %2$.2f  Mitten %3$.2f  Höhen %4$.2f</string>
+  <string name="info_stats">%1$.0f fps  Schritt %2$.1f px  %3$s</string>
+</resources>

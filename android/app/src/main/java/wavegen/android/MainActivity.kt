@@ -72,7 +72,7 @@ class MainActivity : Activity() {
     })
     view.setOnTouchListener { _, ev -> gestures.onTouchEvent(ev) }
 
-    view.flash("Wischen: Preset  ·  Doppeltipp: würfeln  ·  lange drücken: Menü", 5000)
+    view.flash(getString(R.string.hint_gestures), 5000)
   }
 
   override fun onResume() {
@@ -113,7 +113,7 @@ class MainActivity : Activity() {
 
   private fun showPreset(i: Int) {
     if (presets.isEmpty()) {
-      show(Composition.createDefault(null), "Standard")
+      show(Composition.createDefault(null), getString(R.string.preset_default))
       return
     }
     index = ((i % presets.size) + presets.size) % presets.size
@@ -138,7 +138,7 @@ class MainActivity : Activity() {
         if (dark) 0.72 else 0.6, 0.3, rnd)
       for (l in c.layers) l.palette = null
     }
-    show(c, if (colours) "Neu: ${c.palette.name}" else "Neuer Seed")
+    show(c, if (colours) getString(R.string.msg_new_palette, c.palette.name) else getString(R.string.msg_new_seed))
   }
 
   private fun luminance(rgb: Int): Double =
@@ -148,14 +148,14 @@ class MainActivity : Activity() {
 
   private fun showMenu() {
     val items = arrayOf(
-      "Neu würfeln (Doppeltipp)",
-      "Nur neuer Seed",
-      if (mic.running) "Mikrofon aus" else "Mikrofon an",
-      "Empfindlicher",
-      "Weniger empfindlich",
-      if (view.highQuality) "Qualität: schnell" else "Qualität: hoch",
-      if (view.showInfo) "Info ausblenden" else "Info einblenden",
-      "Bild laden (JSON oder PNG vom Desktop)"
+      getString(R.string.menu_reroll),
+      getString(R.string.menu_new_seed),
+      getString(if (mic.running) R.string.menu_mic_off else R.string.menu_mic_on),
+      getString(R.string.menu_more_sensitive),
+      getString(R.string.menu_less_sensitive),
+      getString(if (view.highQuality) R.string.menu_quality_fast else R.string.menu_quality_high),
+      getString(if (view.showInfo) R.string.menu_info_hide else R.string.menu_info_show),
+      getString(R.string.menu_open_file)
     )
     AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
       .setItems(items) { _, which ->
@@ -166,14 +166,14 @@ class MainActivity : Activity() {
             micWanted = false
             mic.stop()
             view.sound = null
-            view.flash("Mikrofon aus")
+            view.flash(getString(R.string.menu_mic_off))
           } else {
             micWanted = true
             startMic(ask = true)
           }
           3 -> setSensitivity(mic.sensitivity * 1.35f)
           4 -> setSensitivity(mic.sensitivity / 1.35f)
-          5 -> { view.highQuality = !view.highQuality; view.flash(if (view.highQuality) "Qualität: hoch" else "Qualität: schnell") }
+          5 -> { view.highQuality = !view.highQuality; view.flash(getString(if (view.highQuality) R.string.menu_quality_high else R.string.menu_quality_fast)) }
           6 -> view.showInfo = !view.showInfo
           7 -> openFile()
         }
@@ -183,7 +183,7 @@ class MainActivity : Activity() {
 
   private fun setSensitivity(v: Float) {
     mic.sensitivity = v.coerceIn(0.2f, 8f)
-    view.flash("Empfindlichkeit %.1f".format(mic.sensitivity))
+    view.flash(getString(R.string.msg_sensitivity, mic.sensitivity))
   }
 
   // ---------------- microphone ----------------
@@ -196,7 +196,7 @@ class MainActivity : Activity() {
     if (mic.start()) {
       view.sound = mic.source()
     } else {
-      view.flash("Mikrofon: ${mic.error}")
+      view.flash(getString(R.string.msg_mic_error, mic.errorDetail ?: getString(mic.errorRes)))
     }
   }
 
@@ -207,7 +207,7 @@ class MainActivity : Activity() {
       startMic(ask = false)
     } else {
       micWanted = false
-      view.flash("Ohne Mikrofon: die Wellen laufen ohne Schall", 4000)
+      view.flash(getString(R.string.msg_no_mic_permission), 4000)
     }
   }
 
@@ -230,9 +230,9 @@ class MainActivity : Activity() {
     try {
       val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return
       val json = PngMeta.readJson(bytes) ?: String(bytes, Charsets.UTF_8)
-      show(Composition.fromJsonString(json), "Geladen")
+      show(Composition.fromJsonString(json), getString(R.string.msg_loaded))
     } catch (e: Exception) {
-      Toast.makeText(this, "Nicht lesbar: ${e.message}", Toast.LENGTH_LONG).show()
+      Toast.makeText(this, getString(R.string.msg_unreadable, e.message ?: e.javaClass.simpleName), Toast.LENGTH_LONG).show()
     }
   }
 
