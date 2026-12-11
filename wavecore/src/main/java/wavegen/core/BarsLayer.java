@@ -83,7 +83,7 @@ public class BarsLayer extends WaveLayer {
     double span = (xb - xa) / cCycles;
     Gradient grad = new Gradient(c.pal, xa - cShift * span, span);
     int colBase = c.pal.sampleMirror(cShift), colTip = c.pal.sampleMirror(cShift + cCycles);
-    double[] gain = soundGains(c, n);
+    double[] gain = soundGains(c, n, false);   // bars have no depth: 0 = left
 
     g.save();
     g.rotate(rot, W / 2, H / 2);

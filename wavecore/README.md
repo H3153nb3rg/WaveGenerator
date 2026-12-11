@@ -50,8 +50,9 @@ sich gegen seinen eigenen Spitzenwert der letzten Sekunden, leise Räume und lau
 Jeder Layer hat die Parametergruppe *Schall*: Stärke (0 = aus), Band, Amplitude bei Stille,
 Quelle (vorn, Mitte, hinten), Verzögerung über die Schar in Sekunden und Dämpfung über die Schar.
 Die Quell-Linie bekommt den aktuellen Pegel, jede weitere Linie den Pegel von *Abstand × Verzögerung*
-Sekunden vorher, gedämpft mit e^(−5 · Dämpfung · Abstand). Beim Partikelfeld sind die Reihen die Linien,
-die Quelle „vorn" ist die vorderste Reihe.
+Sekunden vorher, gedämpft mit e^(−5 · Dämpfung · Abstand). „Vorn“ ist die zuletzt gezeichnete Linie
+(oben liegend), die Welle läuft also von vorne nach hinten. Beim Partikelfeld sind die Reihen die Linien,
+die Quelle „vorn" ist die vorderste Reihe. Bei Balken ist „vorn“ links.
 
 ## Android
 
