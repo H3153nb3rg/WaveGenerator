@@ -38,6 +38,11 @@ class WaveView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
   private val startMs = SystemClock.uptimeMillis()
 
   private var message = ""
+
+  // Resolved once here: the render thread only formats them.
+  private val txtMicOff = context.getString(R.string.info_mic_off)
+  private val fmtLevels = context.getString(R.string.info_levels)
+  private val fmtStats = context.getString(R.string.info_stats)
   private var messageUntil = 0L
 
   private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -144,9 +149,9 @@ class WaveView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
     if (SystemClock.uptimeMillis() < messageUntil) canvas.drawText(message, size, h - size, textPaint)
     if (showInfo) {
       val s = sound
-      val lv = if (s == null) "Mikrofon aus" else
-        "Pegel %.2f  Bass %.2f  Mitten %.2f  Höhen %.2f".format(s.level(0, 0.0), s.level(1, 0.0), s.level(2, 0.0), s.level(3, 0.0))
-      canvas.drawText("%.0f fps  Schritt %.1f px  %s".format(fps, stepPx, lv), size, size * 1.6f, textPaint)
+      val lv = if (s == null) txtMicOff else
+        fmtLevels.format(s.level(0, 0.0), s.level(1, 0.0), s.level(2, 0.0), s.level(3, 0.0))
+      canvas.drawText(fmtStats.format(fps, stepPx, lv), size, size * 1.6f, textPaint)
     }
   }
 

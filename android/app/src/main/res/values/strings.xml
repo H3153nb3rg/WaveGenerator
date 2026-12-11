@@ -1,4 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">WaverMan</string>
+  <!-- App title, same in every language -->
+  <string name="app_name" translatable="false">WaverMan</string>
+
+  <!-- Hints and short messages (bottom left) -->
+  <string name="hint_gestures">Swipe: preset  ·  Double tap: shuffle  ·  Long press: menu</string>
+  <string name="preset_default">Default</string>
+  <string name="msg_new_palette">New: %1$s</string>
+  <string name="msg_new_seed">New seed</string>
+  <string name="msg_loaded">Loaded</string>
+  <string name="msg_unreadable">Unreadable: %1$s</string>
+  <string name="msg_sensitivity">Sensitivity %1$.1f</string>
+  <string name="msg_mic_error">Microphone: %1$s</string>
+  <string name="msg_no_mic_permission">Without microphone: the waves run without sound</string>
+
+  <!-- Menu (long press) -->
+  <string name="menu_reroll">Shuffle (double tap)</string>
+  <string name="menu_new_seed">New seed only</string>
+  <string name="menu_mic_off">Microphone off</string>
+  <string name="menu_mic_on">Microphone on</string>
+  <string name="menu_more_sensitive">More sensitive</string>
+  <string name="menu_less_sensitive">Less sensitive</string>
+  <string name="menu_quality_fast">Quality: fast</string>
+  <string name="menu_quality_high">Quality: high</string>
+  <string name="menu_info_hide">Hide info</string>
+  <string name="menu_info_show">Show info</string>
+  <string name="menu_open_file">Load picture (JSON or PNG from the desktop)</string>
+
+  <!-- Microphone errors -->
+  <string name="mic_no_input">No audio input</string>
+  <string name="mic_no_permission">No microphone permission</string>
+  <string name="mic_unavailable">Microphone not available</string>
+
+  <!-- Info overlay -->
+  <string name="info_mic_off">Microphone off</string>
+  <string name="info_levels">Level %1$.2f  Bass %2$.2f  Mids %3$.2f  Highs %4$.2f</string>
+  <string name="info_stats">%1$.0f fps  Step %2$.1f px  %3$s</string>
 </resources>
