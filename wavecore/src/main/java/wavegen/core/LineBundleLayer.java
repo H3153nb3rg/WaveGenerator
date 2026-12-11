@@ -36,7 +36,7 @@ public class LineBundleLayer extends WaveLayer {
     new ParamDef("Dämpfung", "dampStart", "Dämpfung Startpunkt", 0, 0.9f, 0, false, 0, 0.5f),
     new ParamDef("Dämpfung", "dampNoise", "Noise mitdämpfen", 0, 1, 1, false),
     new ParamDef("Dämpfung", "delay", "Verzögerung je Linie", 0, 1, 0, false, 0, 0.5f),
-    new ParamDef("Dämpfung", "lineDamp", "Scharen-Dämpfung (+ vorn, - hinten)", -1, 1, 0, false, -0.6f, 0.6f),
+    new ParamDef("Dämpfung", "lineDamp", "Scharen-Dämpfung (+ hinten stark, - vorn stark)", -1, 1, 0, false, -0.6f, 0.6f),
 
     new ParamDef("Fuzzy", "jitter", "Zittern mm", 0, 5, 0.3f, false, 0, 1.2f),
     new ParamDef("Fuzzy", "jitterFreq", "Zittern Frequenz", 10, 400, 120, false, 40, 250),
@@ -123,7 +123,8 @@ public class LineBundleLayer extends WaveLayer {
     for (int pass = 0; pass < passes; pass++) {
       for (int li = 0; li < n; li++) {
         double s = n == 1 ? 0 : li / (double) (n - 1) - 0.5f;
-        double ph = phase + s * phSpread + animPh;
+        double phS = phase + s * phSpread;           // still part of the phase
+        double ph = phS + animPh;
         double ampI = amp * (1 + s * ampSpread);
         if (gain != null) ampI *= gain[li];
         double passDy = pass == 0 ? 0 : passOff * nz.noise(li * 0.71f, pass * 5.3f, 2.2f) * 2;
@@ -139,9 +140,10 @@ public class LineBundleLayer extends WaveLayer {
           double uw = ud + warp * 0.25f * nz.noise(uc * 2 + nOx, lineNoiseY * 0.5f + 31.7f, nOy);
           double env = 1 - taper * (1 - Math.sin(Math.PI * Math.max(0, Math.min(1, uc))));
           double base = Math.sin(MathF.TWO_PI * (uw * cycles + ph))
-            + h2a * Math.sin(MathF.TWO_PI * (uw * cycles * h2f + ph * 1.3f + ph2))
-            + h3a * Math.sin(MathF.TWO_PI * (uw * cycles * h3f + ph * 0.7f + ph3));
-          double pinch = 1 + twist * (Math.sin(MathF.TWO_PI * (uw * twistF + twPh + animPh * 0.5f)) - 1) * 0.5f;
+            + h2a * Math.sin(MathF.TWO_PI * (uw * cycles * h2f + phS * 1.3f + animPh + ph2))
+            + h3a * Math.sin(MathF.TWO_PI * (uw * cycles * h3f + phS * 0.7f + animPh + ph3));
+          // overtones and pinch move by whole cycles too, otherwise the loop jumps at its end
+          double pinch = 1 + twist * (Math.sin(MathF.TWO_PI * (uw * twistF + twPh + animPh)) - 1) * 0.5f;
           double dEnv = damp > 0 ? dampEnvelope(ud, damp, dampDir, dampStart) : 1;
           double y = cy + s * spread * pinch + ampI * lineF * env * dEnv * base;
           double nF = dampNoise == 0 || (dEnv == 1 && lineF == 1) ? 1 : 1 - dampNoise + dampNoise * dEnv * lineF;

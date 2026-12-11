@@ -51,7 +51,7 @@
       "phase": 0,
       "twistFreq": 1.1,
       "dampDir": 0,
-      "lineDamp": 0.3,
+      "lineDamp": -0.3,
       "sndFloor": 0.3,
       "rotation": 0,
       "count": 45,

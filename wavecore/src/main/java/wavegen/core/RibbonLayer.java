@@ -107,11 +107,13 @@ public class RibbonLayer extends WaveLayer {
       for (int k = 0; k < steps; k++) {
         double uc = xs[k] / W;
         double env = 1 - taper * (1 - Math.sin(Math.PI * Math.max(0, Math.min(1, uc))));
-        double ph = phase + phOff + animPh;
+        double phS = phase + phOff;
+        double ph = phS + animPh;
+        // the overtone and the twist move by whole cycles per loop, so the loop is seamless
         double centre = cy + yOff + amp * ampF * env * (Math.sin(MathF.TWO_PI * (uc * cycles + ph))
-          + h2a * Math.sin(MathF.TWO_PI * (uc * cycles * h2f + ph * 1.7f + phOff * 2)));
+          + h2a * Math.sin(MathF.TWO_PI * (uc * cycles * h2f + phS * 1.7f + 2 * animPh + phOff * 2)));
         centre += nAmp * nz.fbm(uc * nScale + nOx, j * 0.91f + nOy, 1.3f);
-        double tw = Math.abs(Math.cos(Math.PI * (uc * twistF + twPh + animPh * 0.5f)));
+        double tw = Math.abs(Math.cos(Math.PI * (uc * twistF + twPh + animPh)));
         double th = thick * thF * env * (1 - twist + twist * tw);
         double jt = eJit > 0 ? eJit * nz.noise(uc * jitF, j * 2.3f, 4.4f) : 0;
         double jb = eJit > 0 ? eJit * nz.noise(uc * jitF, j * 2.3f + 50, 4.4f) : 0;

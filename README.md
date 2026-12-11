@@ -68,7 +68,7 @@ Die Gruppe *Dämpfung* bildet gedämpfte Schwingungen ab:
 
 - *Dämpfung entlang x*: Amplitude klingt exponentiell ab (e^(−d·x)), von links, von rechts oder von der Mitte nach außen, ab einem wählbaren Startpunkt.
 - *Verzögerung je Linie*: jede Linie ist eine zeitversetzte Kopie ihrer Nachbarin. Verschoben wird das ganze Signal inklusive Noise und Dämpfung, die Schwingung „wandert" so durch die Schar.
-- *Scharen-Dämpfung*: jede Linie etwas schwächer als die vorige (positiv: vorne stark, negativ: hinten stark).
+- *Scharen-Dämpfung*: jede Linie etwas schwächer als die vorige (positiv: hinten stark, negativ: vorne stark; vorne = zuletzt gezeichnet, oben liegend).
 - *Noise mitdämpfen*: 1 = Perlin-Noise klingt mit ab, 0 = Noise bleibt in voller Stärke.
 
 | Gedämpft von links, verzögert | Von der Mitte nach außen |
@@ -124,7 +124,9 @@ läuft so als Welle durch die Schar.
 - *Schall-Stärke*: 0 = aus (Standard, alte Bilder bleiben unverändert).
 - *Band*: worauf der Layer hört. Bass für Beats, Höhen für Hi-Hats und Stimmen.
 - *Amplitude bei Stille*: 1 = normale Welle plus Schall obendrauf, 0 = flach, bis Schall kommt.
-- *Quelle*: welche Linie den Pegel zuerst bekommt (vorn, Mitte, hinten). Beim Partikelfeld sind es die Reihen.
+- *Quelle*: welche Linie den Pegel zuerst bekommt (vorn, Mitte, hinten). „Vorn“ ist die zuletzt gezeichnete,
+  oben liegende Linie, so liegen die Maxima vorne und werden nicht von den gedämpften Linien verdeckt.
+  Beim Partikelfeld sind es die Reihen, bei Balken läuft „vorn“ von links.
 - *Verzögerung über die Schar*: wie viele Sekunden der Schall von der Quelle bis zur entferntesten Linie braucht.
 - *Dämpfung über die Schar*: wie stark er auf dem Weg abklingt.
 

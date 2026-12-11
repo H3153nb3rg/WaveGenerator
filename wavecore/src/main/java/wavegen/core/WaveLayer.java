@@ -42,10 +42,17 @@ public abstract class WaveLayer {
   };
 
   /**
-   * Amplitude factor per line, or null when sound is off. pos(k) = k/(n-1)
-   * is the line's place in the set, 0 = front.
+   * Amplitude factor per line, or null when sound is off. Index k is the
+   * drawing order: the line drawn last lies on top and is the front, so the
+   * loud source line ("vorn") is never covered by the damped lines behind it
+   * and the maxima travel from front to back.
    */
   public double[] soundGains(RenderCtx c, int n) {
+    return soundGains(c, n, true);
+  }
+
+  /** @param lastIsFront false: index 0 is "vorn" (for layers without depth, e.g. bars from left to right) */
+  public double[] soundGains(RenderCtx c, int n, boolean lastIsFront) {
     float amount = f("sndAmount");
     if (amount <= 0) return null;
     SoundSource src = c.sound;
@@ -55,6 +62,7 @@ public abstract class WaveLayer {
     double[] g = new double[n];
     for (int k = 0; k < n; k++) {
       double pos = n == 1 ? 0 : k / (double) (n - 1);
+      if (lastIsFront) pos = 1 - pos;
       double dist = from == 1 ? Math.abs(pos - 0.5) * 2 : from == 2 ? 1 - pos : pos;
       double lvl = src == null ? 0 : src.level(band, dist * delay);
       g[k] = floor + amount * lvl * Math.exp(-damp * 5 * dist);

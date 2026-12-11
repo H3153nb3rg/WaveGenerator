@@ -113,7 +113,7 @@ public class ParticleLayer extends WaveLayer {
           z = (nv - 0.5f) * 2 * height;
         }
         if (swell > 0) z += swell * height * Math.sin(MathF.TWO_PI * ((y / Df + 0.5f) * swellF + swellPh));
-        if (gain != null) z *= gain[rows - 1 - r];   // row 0 is the back, rows-1 the front
+        if (gain != null) z *= gain[r];   // row 0 is the back, rows-1 the front (= last index)
         hz[k] = z;
 
         // camera: turn around the vertical axis, then tilt towards the viewer

@@ -1,4 +1,4 @@
-# WaveGenerator für Android
+# WaverMan – WaveGenerator für Android
 
 Vollbild-Animation der Wellen auf dem Handy, reagiert über das Mikrofon auf Musik und Geräusche.
 Die Wellen-Mathematik ist dieselbe wie im Desktop-Programm: das Modul [`wavecore`](../wavecore/README.md)

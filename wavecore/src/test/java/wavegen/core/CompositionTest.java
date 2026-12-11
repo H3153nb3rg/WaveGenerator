@@ -78,9 +78,9 @@ public class CompositionTest {
     RenderCtx ctx = new RenderCtx();
     ctx.sound = h;
     double[] g = l.soundGains(ctx, 11);
-    assertEquals(0, g[0], 1e-6);          // source line: silent now
+    assertEquals(0, g[10], 1e-6);         // source line (drawn last = front): silent now
     assertEquals(1, g[5], 1e-6);          // middle line: 0.5 s behind, sees the pulse
-    assertEquals(0, g[10], 1e-6);
+    assertEquals(0, g[0], 1e-6);
     l.set("sndDamp", 0.5f);
     double[] d = l.soundGains(ctx, 11);
     assertTrue(d[5] < g[5] && d[5] > 0);  // same pulse, damped on the way
